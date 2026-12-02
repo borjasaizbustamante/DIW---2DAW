@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modo Oscuro en Tailwind v4</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style type="text/tailwindcss">
+      @import "tailwindcss";
+      /* Permite activar el modo oscuro manualmente añadiendo la clase .dark al <html> */
+      @custom-variant dark (&:where(.dark, .dark *));
+    </style>
+</head>
+<body class="bg-slate-100 dark:bg-slate-950 min-h-screen flex flex-col justify-center items-center gap-6 p-6 transition-colors duration-300">
+
+  <!-- Botón opcional para alternar entre modo claro y oscuro al probar -->
+  <button 
+    onclick="document.documentElement.classList.toggle('dark')"
+    class="px-4 py-2 rounded-lg bg-slate-800 text-white dark:bg-slate-200 dark:text-slate-900 font-medium text-sm cursor-pointer">
+    Alternar Modo Claro / Oscuro
+  </button>
+
+  <!-- Tu componente exacto -->
+  <article class="bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 p-6 rounded-xl border border-slate-200 dark:border-slate-800 max-w-md shadow-sm">
+    <h2 class="text-xl font-bold">Adaptación automática a Modo Oscuro</h2>
+    <p class="text-slate-600 dark:text-slate-400 mt-2">
+      Los colores de fondo, texto y bordes cambian automáticamente sin duplicar hojas de estilo.
+    </p>
+  </article>
+
+</body>
+</html>

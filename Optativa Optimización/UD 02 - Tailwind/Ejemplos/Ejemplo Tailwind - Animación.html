@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animación Float en Tailwind v4</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style type="text/tailwindcss">
+      @import "tailwindcss";
+
+      @theme {
+        --animate-float: float 2s ease-in-out infinite;
+
+        @keyframes float {
+          0%, 100% {
+            transform: translateY(-6%);
+          }
+          50% {
+            transform: translateY(0);
+          }
+        }
+      }
+    </style>
+</head>
+<body class="bg-slate-100 min-h-screen flex justify-center items-center">
+
+  <div class="size-16 bg-teal-500 rounded-xl animate-float flex items-center justify-center text-white">
+    Caja
+  </div>
+
+</body>
+</html>

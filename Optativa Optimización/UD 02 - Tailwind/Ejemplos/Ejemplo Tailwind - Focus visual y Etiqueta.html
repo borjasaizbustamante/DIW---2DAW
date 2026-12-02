@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Botones Accesibles en Tailwind CSS</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-slate-100 min-h-screen flex flex-col justify-center items-center gap-8 p-6">
+
+  <p class="text-slate-600 text-sm text-center max-w-md">
+    Prueba a pulsar la tecla <strong>Tab</strong> para navegar con el teclado y ver el indicador visual de foco en el primer botón.
+  </p>
+
+  <div class="flex items-center gap-6">
+    <!-- 1. Botón accesible por teclado -->
+    <button class="bg-teal-600 text-white py-2 px-4 rounded-lg
+                   focus:outline-none focus-visible:ring-4 focus-visible:ring-teal-300">
+      Botón accesible por teclado
+    </button>
+
+    <!-- 2. Botón de icono accesible para lectores de pantalla -->
+    <button class="p-2 rounded-full bg-slate-200 hover:bg-slate-300">
+      <span class="sr-only">Cerrar ventana modal</span>
+      <!-- Icono X -->
+      <svg class="size-5 text-slate-700" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+  </div>
+
+</body>
+</html>
